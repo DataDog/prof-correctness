@@ -1,13 +1,14 @@
 {
   "test_name": "python_cpu",
+  "note": "2:1 iteration counts (b: 2M, a: 1M) give 66/33. 35 local 30 s runs (ddtrace 4.17.2, CPython 3.12, 4 CPUs) gave a 32.7-33.8% and b 66.2-67.2%. +/-5 leaves room for unpinned CI runners and integer-percent truncation.",
   "stacks": [
     {
       "profile-type": "cpu-time",
       "stack-content": [
         {
-          "regular_expression": "<module>;.*main;.*b",
+          "regular_expression": "^<module>;.*CPUBurner\\.main;CPUBurner\\.b$",
           "percent": 66,
-          "error_margin": 100,
+          "error_margin": 5,
           "labels": [
             {
               "key": "thread name",
@@ -18,9 +19,9 @@
           ]
         },
         {
-          "regular_expression": "<module>;.*main;.*a",
+          "regular_expression": "^<module>;.*CPUBurner\\.main;CPUBurner\\.a$",
           "percent": 33,
-          "error_margin": 100,
+          "error_margin": 5,
           "labels": [
             {
               "key": "thread name",
