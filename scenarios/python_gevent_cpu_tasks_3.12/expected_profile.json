@@ -1,0 +1,88 @@
+{
+  "test_name": "python_gevent_cpu_tasks",
+  "note": "Greenlet t<i> runs cpw_t<i> for i units of work per step, then yields, so it gets i/10 of the CPU: 10/20/30/40. 27 local 30 s runs (ddtrace 4.17.2, CPython 3.12, gevent 26.9.0, 4 CPUs, 20 of them in two 10-way parallel batches) gave t1 8.1-10.6%, t2 18.1-20.9%, t3 28.2-31.3% and t4 38.3-41.3%. The other ~1.5% is start-up imports, gevent.sleep, the Hub and empty stacks. +/-4 leaves 2 points over the worst integer shares (8 and 38) for unpinned CI runners.",
+  "stacks": [
+    {
+      "profile-type": "cpu-time",
+      "stack-content": [
+        {
+          "regular_expression": "^task;cpw_t1$",
+          "percent": 10,
+          "error_margin": 4,
+          "labels": [
+            {
+              "key": "thread name",
+              "values": [
+                "MainThread"
+              ]
+            },
+            {
+              "key": "task name",
+              "values": [
+                "t1"
+              ]
+            }
+          ]
+        },
+        {
+          "regular_expression": "^task;cpw_t2$",
+          "percent": 20,
+          "error_margin": 4,
+          "labels": [
+            {
+              "key": "thread name",
+              "values": [
+                "MainThread"
+              ]
+            },
+            {
+              "key": "task name",
+              "values": [
+                "t2"
+              ]
+            }
+          ]
+        },
+        {
+          "regular_expression": "^task;cpw_t3$",
+          "percent": 30,
+          "error_margin": 4,
+          "labels": [
+            {
+              "key": "thread name",
+              "values": [
+                "MainThread"
+              ]
+            },
+            {
+              "key": "task name",
+              "values": [
+                "t3"
+              ]
+            }
+          ]
+        },
+        {
+          "regular_expression": "^task;cpw_t4$",
+          "percent": 40,
+          "error_margin": 4,
+          "labels": [
+            {
+              "key": "thread name",
+              "values": [
+                "MainThread"
+              ]
+            },
+            {
+              "key": "task name",
+              "values": [
+                "t4"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scale_by_duration": false
+}
