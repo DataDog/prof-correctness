@@ -18,16 +18,17 @@ Both functions are called once per iteration in a timed loop, creating equal num
 ## Expected Profiling Results
 
 The allocation-mode heap profile includes both live (`inuse_*`) and total
-allocated (`alloc_*`) sample types.
+allocated (`alloc_*`) sample types. Only the `alloc_*` types are asserted.
 
-**In-use Objects Profile**: `inuse_objects`
-- Expected: `0` for `a` and `b` `slice` stacks, because the test clears those references before the profile is exported
+While allocation profiling is on, the heap profiler is restarted on every
+upload to bound the memory held by allocation samples. As a result `inuse_*`
+only covers objects allocated since the last restart, so its values depend on
+upload timing rather than on what is actually live. This is a known limitation
+of the current allocation profiler; restore the `inuse_*` assertions (expected
+to match `node_heap`) once it is fixed.
 
 **Allocated Objects Profile**: `alloc_objects`
 - Expected: `100` for `a` and `100` for `b`, within 5% error margin
-
-**In-use Space Profile**: `inuse_space`
-- Expected: `0` for `a` and `b` `slice` stacks, for the same reason as `inuse_objects`
 
 **Allocated Space Profile**: `alloc_space`
 - Expected: `33%` `a` / `66%` `b`, proportional to allocation sizes, within 5% error margin
