@@ -1,0 +1,72 @@
+{
+  "test_name": "node_allocations_otlp",
+  "stacks": [
+    {
+      "profile-type": "heap-live-samples",
+      "pprof-regex": "profiles_worker_0_.*\\.otlp\\.pb",
+      "stack-content": [
+        {
+          "regular_expression": "processTimers;listOnTimeout;work;b;slice",
+          "value": 50,
+          "error_margin": 20
+        },
+        {
+          "regular_expression": "processTimers;listOnTimeout;work;a;slice",
+          "value": 50,
+          "error_margin": 20
+        }
+      ]
+    },
+    {
+      "profile-type": "alloc-samples",
+      "pprof-regex": "profiles_worker_0_.*\\.otlp\\.pb",
+      "stack-content": [
+        {
+          "regular_expression": "processTimers;listOnTimeout;work;b;slice",
+          "value": 100,
+          "error_margin": 5
+        },
+        {
+          "regular_expression": "processTimers;listOnTimeout;work;a;slice",
+          "value": 100,
+          "error_margin": 5
+        }
+      ]
+    },
+    {
+      "profile-type": "heap-live-size",
+      "pprof-regex": "profiles_worker_0_.*\\.otlp\\.pb",
+      "stack-content": [
+        {
+          "regular_expression": "processTimers;listOnTimeout;work;b;slice",
+          "value": 209716400,
+          "error_margin": 3
+        },
+        {
+          "regular_expression": "processTimers;listOnTimeout;work;a;slice",
+          "value": 104858800,
+          "error_margin": 10
+        }
+      ]
+    },
+    {
+      "profile-type": "alloc-size",
+      "pprof-regex": "profiles_worker_0_.*\\.otlp\\.pb",
+      "stack-content": [
+        {
+          "regular_expression": "processTimers;listOnTimeout;work;b;slice",
+          "value": 419432800,
+          "percent": 66,
+          "error_margin": 5
+        },
+        {
+          "regular_expression": "processTimers;listOnTimeout;work;a;slice",
+          "value": 209717600,
+          "percent": 33,
+          "error_margin": 5
+        }
+      ]
+    }
+  ],
+  "scale_by_duration": false
+}

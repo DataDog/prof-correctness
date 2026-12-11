@@ -228,9 +228,9 @@ var captureKeysToIgnore = []string{
 	LabelLocalRootSID,
 	// OTLP resource/sample attributes that vary per sample or per run and would
 	// otherwise split otherwise-identical stacks in the bootstrap JSON.
-	"cpu.logical_number",             // per-sample: which CPU the sample hit
-	"container.id",                   // per-run
-	"process.context.label.check_id", // per-run
+	"cpu.logical_number", // per-sample: which CPU the sample hit
+	"container.id",       // per-run
+	"check_id",           // per-run: the host profiler's process.context.label.check_id
 }
 
 // labelsKey produces a stable string key from a label set (which has already

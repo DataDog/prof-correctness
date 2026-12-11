@@ -6,8 +6,10 @@
 package analysis
 
 import (
+	"encoding/binary"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 
 	"go.opentelemetry.io/collector/pdata/pcommon"
@@ -238,7 +240,8 @@ func (d *otlpDict) addAttr(labels map[string][]string, idx int32) {
 }
 
 // addLink adds trace/span ids from the LinkTable (the OTLP-native encoding of
-// span association) as canonical labels.
+// span association) as canonical labels. The span id is in decimal, as Datadog
+// pprof profilers label it; the 128-bit trace id stays hex.
 func (d *otlpDict) addLink(labels map[string][]string, linkIdx int32) {
 	if linkIdx < 0 || int(linkIdx) >= d.links.Len() {
 		return
@@ -248,7 +251,7 @@ func (d *otlpDict) addLink(labels map[string][]string, linkIdx int32) {
 		labels[LabelTraceID] = append(labels[LabelTraceID], tid.String())
 	}
 	if sid := link.SpanID(); !sid.IsEmpty() {
-		labels[LabelSpanID] = append(labels[LabelSpanID], sid.String())
+		labels[LabelSpanID] = append(labels[LabelSpanID], strconv.FormatUint(binary.BigEndian.Uint64(sid[:]), 10))
 	}
 }
 

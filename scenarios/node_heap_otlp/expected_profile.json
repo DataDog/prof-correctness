@@ -1,0 +1,40 @@
+{
+  "test_name": "node_heap_otlp",
+  "stacks": [
+    {
+      "profile-type": "heap-live-samples",
+      "stack-content": [
+        {
+          "regular_expression": "processTimers;listOnTimeout;work;b;slice",
+          "value": 50,
+          "error_margin": 20
+        },
+        {
+          "regular_expression": "processTimers;listOnTimeout;work;a;slice",
+          "value": 50,
+          "error_margin": 20
+        }
+      ],
+      "pprof-regex": "profiles_worker_0_.*\\.otlp\\.pb"
+    },
+    {
+      "profile-type": "heap-live-size",
+      "stack-content": [
+        {
+          "regular_expression": "processTimers;listOnTimeout;work;b;slice",
+          "value": 209716400,
+          "percent": 66,
+          "error_margin": 3
+        },
+        {
+          "regular_expression": "processTimers;listOnTimeout;work;a;slice",
+          "value": 104858800,
+          "percent": 33,
+          "error_margin": 3
+        }
+      ],
+      "pprof-regex": "profiles_worker_0_.*\\.otlp\\.pb"
+    }
+  ],
+  "scale_by_duration": true
+}
