@@ -168,8 +168,20 @@ Formats express the same concept in different ways (for example a span link is
 a plain label in pprof but a `LinkTable` entry in OTLP). The goal is that one
 expectation in `expected_profile.json` works across formats, with each format's
 native encoding normalized to a shared set of label keys (see `canonKey` in
-`analysis/model.go`). This normalization is not complete yet, so some
-expectations may still need format-specific values.
+`analysis/model.go`):
+
+- semantic-convention attributes such as `thread.name` and `process.pid` become
+  `thread name` and `process_id`;
+- OTLP execution context labels lose their prefix, as the Datadog backend turns
+  them into pprof labels: `process.context.label.<key>` becomes `<key>`, and
+  `process.context.label.datadog.<name>` becomes `<name>` with spaces for
+  underscores (`datadog.local_root_span_id` is `local root span id`);
+- a link's span ID is in decimal, as Datadog pprof profilers label it.
+
+Profile types keep each format's own names (e.g. `cpu` in a Node.js pprof
+profile, `cpu-time` in its OTLP profiles), and a profiler may not put the same
+labels in both formats, so a scenario's OTLP variant still has its own
+expectations.
 
 ### Run your test
 

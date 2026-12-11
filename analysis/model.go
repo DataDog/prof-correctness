@@ -24,6 +24,7 @@ package analysis
 import (
 	"path/filepath"
 	"sort"
+	"strings"
 
 	"github.com/google/pprof/profile"
 )
@@ -42,10 +43,31 @@ const (
 	LabelService      = "service"
 )
 
+// OTLP execution context labels: sample attributes with this prefix are the
+// labels of the sample's execution context (as the eBPF profiler and Datadog
+// SDKs emit them), and Datadog's own labels are further prefixed with
+// "datadog.". pprof profiles have them as plain labels.
+const (
+	executionContextLabelPrefix = "process.context.label."
+	datadogLabelPrefix          = "datadog."
+)
+
 // canonKey maps a source format's attribute key to the canonical vocabulary.
 // Unknown keys pass through unchanged. This is where JFR/OTLP/pprof key naming
 // differences are reconciled.
+//
+// OTLP execution context labels lose their prefix, as the Datadog backend
+// turns them into pprof labels: process.context.label.<key> becomes <key>, and
+// process.context.label.datadog.<name> becomes <name> with spaces for
+// underscores (e.g. datadog.local_root_span_id becomes "local root span id",
+// as Datadog pprof profilers label it).
 func canonKey(k string) string {
+	if rest, ok := strings.CutPrefix(k, executionContextLabelPrefix); ok {
+		if name, ok := strings.CutPrefix(rest, datadogLabelPrefix); ok {
+			return strings.ReplaceAll(name, "_", " ")
+		}
+		return rest
+	}
 	switch k {
 	case "thread.id":
 		return LabelThreadID
