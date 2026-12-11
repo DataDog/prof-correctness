@@ -183,6 +183,14 @@ profile, `cpu-time` in its OTLP profiles), and a profiler may not put the same
 labels in both formats, so a scenario's OTLP variant still has its own
 expectations.
 
+### OTLP variants of scenarios
+
+A scenario whose profiler can also emit OTLP can have an OTLP variant: a
+`<scenario>_otlp` folder whose Dockerfile runs the same workload with OTLP
+export enabled, and whose `expected_profile.json` mirrors the original's with
+the OTLP profile types and file names. The Node.js scenarios have them, except
+`node_heap_oom`: dd-trace-js doesn't export near-OOM heap profiles as OTLP.
+
 ### Run your test
 
 ```

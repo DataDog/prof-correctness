@@ -1,0 +1,201 @@
+{
+  "test_name": "node_code_hotspots_otlp",
+  "stacks": [
+    {
+      "profile-type": "wall-time",
+      "pprof-regex": "profiles_worker_0_.*\\.otlp\\.pb",
+      "stack-content": [
+        {
+          "regular_expression": "busyLoop22",
+          "percent": 11,
+          "error_margin": 1,
+          "labels": [
+            {
+              "key": "span id",
+              "values_regex": "[0-9]+"
+            },
+            {
+              "key": "local root span id",
+              "values_regex": "[0-9]+"
+            },
+            {
+              "key": "trace endpoint",
+              "values": [
+                "endpoint-2"
+              ]
+            }
+          ]
+        },
+        {
+          "regular_expression": "busyLoop21",
+          "percent": 11,
+          "error_margin": 1,
+          "labels": [
+            {
+              "key": "span id",
+              "values_regex": "[0-9]+"
+            },
+            {
+              "key": "local root span id",
+              "values_regex": "[0-9]+"
+            },
+            {
+              "key": "trace endpoint",
+              "values": [
+                "endpoint-2"
+              ]
+            }
+          ]
+        },
+        {
+          "regular_expression": "busyLoop20",
+          "percent": 11,
+          "error_margin": 1,
+          "labels": [
+            {
+              "key": "span id",
+              "values_regex": "[0-9]+"
+            },
+            {
+              "key": "local root span id",
+              "values_regex": "[0-9]+"
+            },
+            {
+              "key": "trace endpoint",
+              "values": [
+                "endpoint-2"
+              ]
+            }
+          ]
+        },
+        {
+          "regular_expression": "busyLoop12",
+          "percent": 11,
+          "error_margin": 1,
+          "labels": [
+            {
+              "key": "span id",
+              "values_regex": "[0-9]+"
+            },
+            {
+              "key": "local root span id",
+              "values_regex": "[0-9]+"
+            },
+            {
+              "key": "trace endpoint",
+              "values": [
+                "endpoint-1"
+              ]
+            }
+          ]
+        },
+        {
+          "regular_expression": "busyLoop11",
+          "percent": 11,
+          "error_margin": 1,
+          "labels": [
+            {
+              "key": "span id",
+              "values_regex": "[0-9]+"
+            },
+            {
+              "key": "local root span id",
+              "values_regex": "[0-9]+"
+            },
+            {
+              "key": "trace endpoint",
+              "values": [
+                "endpoint-1"
+              ]
+            }
+          ]
+        },
+        {
+          "regular_expression": "busyLoop10",
+          "percent": 11,
+          "error_margin": 1,
+          "labels": [
+            {
+              "key": "span id",
+              "values_regex": "[0-9]+"
+            },
+            {
+              "key": "local root span id",
+              "values_regex": "[0-9]+"
+            },
+            {
+              "key": "trace endpoint",
+              "values": [
+                "endpoint-1"
+              ]
+            }
+          ]
+        },
+        {
+          "regular_expression": "busyLoop02",
+          "percent": 11,
+          "error_margin": 1,
+          "labels": [
+            {
+              "key": "span id",
+              "values_regex": "[0-9]+"
+            },
+            {
+              "key": "local root span id",
+              "values_regex": "[0-9]+"
+            },
+            {
+              "key": "trace endpoint",
+              "values": [
+                "endpoint-0"
+              ]
+            }
+          ]
+        },
+        {
+          "regular_expression": "busyLoop01",
+          "percent": 11,
+          "error_margin": 1,
+          "labels": [
+            {
+              "key": "span id",
+              "values_regex": "[0-9]+"
+            },
+            {
+              "key": "local root span id",
+              "values_regex": "[0-9]+"
+            },
+            {
+              "key": "trace endpoint",
+              "values": [
+                "endpoint-0"
+              ]
+            }
+          ]
+        },
+        {
+          "regular_expression": "busyLoop00",
+          "percent": 11,
+          "error_margin": 1,
+          "labels": [
+            {
+              "key": "span id",
+              "values_regex": "[0-9]+"
+            },
+            {
+              "key": "local root span id",
+              "values_regex": "[0-9]+"
+            },
+            {
+              "key": "trace endpoint",
+              "values": [
+                "endpoint-0"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scale_by_duration": true
+}
