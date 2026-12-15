@@ -1,4 +1,4 @@
-FROM node:26-bullseye
+FROM node:26-bookworm
 
 # Give everyone write permissions in /app because profile is written here
 RUN mkdir /app && chmod a+rwX /app
