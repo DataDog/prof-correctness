@@ -25,6 +25,11 @@ func TestCanonKey(t *testing.T) {
 		"local.root.span.id": LabelLocalRootSID,
 		"some.custom.key":    "some.custom.key", // passthrough
 		"span id":            "span id",         // already canonical
+		// OTLP execution context labels, as Datadog SDKs emit them
+		"process.context.label.datadog.local_root_span_id": LabelLocalRootSID,
+		"process.context.label.datadog.os_thread_id":       "os thread id",
+		"process.context.label.datadog.trace_endpoint":     "trace endpoint",
+		"process.context.label.customer":                   "customer", // custom label
 	}
 	for in, want := range cases {
 		if got := canonKey(in); got != want {
@@ -219,7 +224,8 @@ func TestLoadProfileSet_PbUsesContentFallback(t *testing.T) {
 // cmd/prof-dump on real host-profiler output); leaving them in would split
 // otherwise-identical stacks in the bootstrap JSON.
 func TestCaptureIgnoresVolatileOTLPKeys(t *testing.T) {
-	for _, k := range []string{"cpu.logical_number", "container.id", "process.context.label.check_id"} {
+	// check_id is the host profiler's process.context.label.check_id, canonicalized
+	for _, k := range []string{"cpu.logical_number", "container.id", "check_id", canonKey("process.context.label.check_id")} {
 		if !containsStr(captureKeysToIgnore, k) {
 			t.Errorf("expected %q in captureKeysToIgnore", k)
 		}

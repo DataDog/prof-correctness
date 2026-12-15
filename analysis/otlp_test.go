@@ -166,7 +166,7 @@ func TestFromOTLP_TraceSpanAndAttributesSurvive(t *testing.T) {
 		}
 	}
 	checkLabel(LabelTraceID, "0a0b0c0d000000000000000000000000") // from LinkTable
-	checkLabel(LabelSpanID, "1122334455667788")                  // from LinkTable
+	checkLabel(LabelSpanID, "1234605616436508552")               // from LinkTable, as Datadog pprof profilers label it: 0x1122334455667788
 	checkLabel(LabelThreadID, "4242")                            // per-sample attr, canonicalized from "thread.id"
 	checkLabel(LabelService, "checkout")                         // resource attr, canonicalized from "service.name"
 }
@@ -192,7 +192,7 @@ func TestFromOTLP_ExpectedJSONLabelAssertion(t *testing.T) {
           "value": 1000,
           "error_margin": 0,
           "labels": [
-            { "key": "span id",  "values_regex": "^1122334455667788$" },
+            { "key": "span id",  "values_regex": "^1234605616436508552$" },
             { "key": "service",  "values": ["checkout"] }
           ]
         }]

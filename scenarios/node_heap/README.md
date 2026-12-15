@@ -17,5 +17,5 @@ Both functions are called once per iteration in a timed loop, creating equal **n
 - Measured: Matches expectations
 
 **Space Profile**: Should count memory usage  
-- Expected: 33% `a` / 66% `b` (proportional to allocation sizes)
+- Expected: 33% `a` / 66% `b` (proportional to allocation sizes); `inuse_space` allows ±10% for `a`, whose sampled size often runs a few percent under the nominal value, and ±3% for `b`
 - Measured: Matches expectations
