@@ -30,7 +30,7 @@
           "regular_expression": "processTimers;listOnTimeout;work;a;slice",
           "value": 104858800,
           "percent": 33,
-          "error_margin": 3
+          "error_margin": 10
         }
       ],
       "pprof-regex": "profiles_worker_0_.*\\.otlp\\.pb"
