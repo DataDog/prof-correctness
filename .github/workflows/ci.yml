@@ -83,7 +83,7 @@ jobs:
   # Soft for now: keep the 3.14/3.15 correctness suites visible on every push
   # without failing the workflow. GitHub rejects continue-on-error on jobs that
   # call a reusable workflow, so soft-fail is an input on test.yml instead.
-  # Promote to required in a later PR. 3.15 uses the Python 3.15.0rc2 image.
+  # Promote to required in a later PR. 3.15 uses the latest Python 3.15.x image.
   python_3_14:
     name: python 3.14
     needs: ddtrace_main

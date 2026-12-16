@@ -2,7 +2,7 @@
 
 Twenty-two scenarios across **3.14** and **3.15** are the default set when
 dd-trace-py triggers downstream CI. The gevent pair is parked: greenlet cp315
-needs `_PyGC_VisitFrameStack` (3.15b2+). The 3.15 image is `python:3.15.0rc2`.
+needs `_PyGC_VisitFrameStack` (3.15b2+). The 3.15 image is `python:3.15` (latest 3.15.x).
 
 These suites stay as everyday correctness checks. The old 3.14-vs-3.15
 capture-compare job is retired now that 3.15 profiling ships in dd-trace-py
