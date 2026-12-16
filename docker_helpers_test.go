@@ -184,7 +184,7 @@ func buildBaseImage(rootDir string, baseImageName string, t *testing.T) {
 
 	pythonWheelImages := map[string]string{
 		"prof-python-3.14": "python:3.14",
-		"prof-python-3.15": "python:3.15.0rc2",
+		"prof-python-3.15": "python:3.15",
 	}
 
 	var dockerfilePath string
