@@ -22,13 +22,14 @@ v4.17. Making the suites required comes in later PRs.
 | async-gen | `python_async_gen_3.14` | `python_async_gen_3.15` | wall-time |
 | lock | `python_lock_3.14` | `python_lock_3.15` | lock-acquire/release |
 | live-heap | `python_live_heap_3.14` | `python_live_heap_3.15` | heap-space + heap-live-samples (wheel-only) |
+| short-calls | `python_short_calls_3.14` | `python_short_calls_3.15` | cpu-time (PROF-17428: wiped-frame regression) |
 
 Feature-specific pairs (mem_domain) land in follow-up PRs.
 
 ## Default regexp
 
 ```
-python_(cpu|alloc|asyncio|native_cpu|deep_stack|gil_contention|uvloop|exceptions|async_gen|lock|live_heap)_3\.(14|15)
+python_(cpu|alloc|asyncio|native_cpu|deep_stack|gil_contention|uvloop|exceptions|async_gen|lock|live_heap|short_calls)_3\.(14|15)
 ```
 
 dd-trace-py currently passes a smaller subset

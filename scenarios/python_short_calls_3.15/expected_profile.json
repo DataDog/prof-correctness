@@ -1,0 +1,25 @@
+{
+  "test_name": "python_short_calls",
+  "note": "Short leaf function called ~1500 times/sec via a generator expression (PROF-17428). The sampler must skip wiped frames (f_executable cleared by CPython 3.14+ when a frame is popped) and report the caller instead of an empty stack. leaf must appear in >= 85% of main-thread cpu-time. ±10 pp leaves room for startup frames and the small share of time spent in the genexp machinery, while still catching a regression where zero-frame samples eat > 25% of cpu-time.",
+  "stacks": [
+    {
+      "profile-type": "cpu-time",
+      "stack-content": [
+        {
+          "regular_expression": "leaf$",
+          "percent": 85,
+          "error_margin": 10,
+          "labels": [
+            {
+              "key": "thread name",
+              "values": [
+                "MainThread"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scale_by_duration": true
+}
